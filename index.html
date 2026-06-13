@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swathi Nayak — Engineering Manager · Photographer · NYC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Work+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F4EBD6;
+    --paper:#EBDFC4;
+    --maroon:#7A2E2A;
+    --maroon-deep:#5A1F1D;
+    --mustard:#E0A458;
+    --mustard-deep:#C9883A;
+    --teal:#2C5F5D;
+    --teal-deep:#1E4543;
+    --charcoal:#2A231D;
+    --brass:#C9A35E;
+    --ink:#33281F;
+    --paper-edge: rgba(42,35,29,0.12);
+  }
+
+  *{margin:0; padding:0; box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--charcoal);
+  }
+
+  .mono{
+    font-family:'Space Mono', monospace;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+  }
+
+  a{color:inherit;}
+
+  /* ===================== FILM GRAIN OVERLAY ===================== */
+  .grain{
+    position:fixed; inset:0;
+    width:100%; height:100%;
+    pointer-events:none;
+    z-index:9999;
+    opacity:0.06;
+    mix-blend-mode:overlay;
+  }
+  .grain svg{width:100%; height:100%;}
+
+  /* ===================== VIGNETTE ===================== */
+  .vignette{
+    position:fixed; inset:0;
+    pointer-events:none;
+    z-index:9998;
+    background: radial-gradient(circle at 50% 50%, transparent 55%, rgba(42,35,29,0.18) 100%);
+  }
+
+  /* ===================== SECTIONS GENERAL ===================== */
+  section{
+    position:relative;
+    padding: clamp(60px, 10vw, 130px) clamp(24px, 7vw, 100px);
+    max-width:1400px;
+    margin:0 auto;
+  }
+
+  .section-tag{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-bottom:14px;
+  }
+  .fstop-chip{
+    font-family:'Space Mono', monospace;
+    font-size:0.85rem;
+    border:1px solid var(--ink);
+    border-radius:50%;
+    width:54px; height:54px;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+    position:relative;
+  }
+  .section-tag .label{
+    font-size:0.78rem;
+    letter-spacing:0.22em;
+    color:var(--maroon);
+    font-weight:700;
+  }
+  .section-tag .sub{
+    font-size:0.75rem;
+    color:var(--ink);
+    opacity:0.55;
+    letter-spacing:0.18em;
+  }
+
+  .section-title{
+    font-size: clamp(2.4rem, 6vw, 4.4rem);
+    margin-bottom:0.4em;
+    line-height:1.02;
+  }
+  .section-title em{
+    font-style:italic;
+    color:var(--maroon);
+  }
+
+  .lede{
+    max-width:640px;
+    font-size:clamp(1rem, 1.6vw, 1.15rem);
+    color:var(--ink);
+    opacity:0.85;
+    margin-bottom:48px;
+  }
+
+  /* ===================== TOP STRIP ===================== */
+  .top-strip{
+    position:fixed; top:0; left:0; right:0;
+    z-index:500;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:18px clamp(24px,5vw,60px);
+    font-family:'Space Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--cream);
+    mix-blend-mode:difference;
+    pointer-events:none;
+  }
+  .top-strip span{opacity:0.85;}
+
+  /* ===================== COVER ===================== */
+  .cover{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:flex-start;
+    padding: 0 clamp(24px, 7vw, 100px);
+    position:relative;
+    background:
+      radial-gradient(ellipse at 18% 24%, rgba(224,164,88,0.35), transparent 45%),
+      radial-gradient(ellipse at 82% 78%, rgba(44,95,93,0.30), transparent 50%),
+      linear-gradient(160deg, var(--charcoal) 0%, #3a2e24 55%, var(--maroon-deep) 100%);
+    color:var(--cream);
+    overflow:hidden;
+  }
+  .cover .lightleak{
+    position:absolute;
+    width:70vw; height:70vw;
+    border-radius:50%;
+    background: radial-gradient(circle, rgba(224,164,88,0.55), transparent 60%);
+    top:-20%; right:-15%;
+    filter:blur(40px);
+    mix-blend-mode:screen;
+    animation: drift 22s ease-in-out infinite alternate;
+    pointer-events:none;
+  }
+  @keyframes drift{
+    0%{ transform: translate(0,0) scale(1); }
+    100%{ transform: translate(-6%, 8%) scale(1.12); }
+  }
+
+  .cover .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    color:var(--mustard);
+    margin-bottom:28px;
+    border-left:2px solid var(--mustard);
+    padding-left:14px;
+    opacity:0;
+    animation: fadeUp 1s ease forwards 0.2s;
+  }
+
+  .cover h1{
+    font-size: clamp(3rem, 13vw, 9rem);
+    color:var(--cream);
+    line-height:0.96;
+    letter-spacing:-0.01em;
+    opacity:0;
+    animation: fadeUp 1.1s ease forwards 0.4s;
+  }
+  .cover h1 .first{display:block; font-weight:300; font-style:italic;}
+  .cover h1 .last{display:block; font-weight:700;}
+
+  .cover .tagline{
+    margin-top:28px;
+    font-family:'Space Mono', monospace;
+    font-size:clamp(0.78rem, 1.4vw, 0.95rem);
+    letter-spacing:0.12em;
+    color:var(--paper);
+    opacity:0;
+    max-width:600px;
+    animation: fadeUp 1.1s ease forwards 0.7s;
+  }
+  .cover .tagline .sep{color:var(--mustard); padding:0 8px;}
+
+  .cover .scroll-cue{
+    position:absolute;
+    bottom:42px; left:clamp(24px,7vw,100px);
+    font-family:'Space Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--cream);
+    opacity:0;
+    display:flex; align-items:center; gap:10px;
+    animation: fadeUp 1s ease forwards 1.2s;
+  }
+  .cover .scroll-cue .reel{
+    width:16px; height:16px;
+    border:1.5px solid var(--mustard);
+    border-radius:50%;
+    border-top-color:transparent;
+    animation: spin 2.6s linear infinite;
+  }
+
+  @keyframes fadeUp{
+    from{ opacity:0; transform:translateY(18px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+
+  /* sprocket strip at bottom of cover */
+  .sprockets{
+    position:absolute; bottom:0; left:0; right:0;
+    height:14px;
+    background-image: repeating-linear-gradient(90deg, var(--brass) 0 8px, transparent 8px 26px);
+    opacity:0.5;
+  }
+
+  /* ===================== APERTURE DIAL NAV ===================== */
+  .dial-nav{
+    position:fixed;
+    right:28px; top:50%;
+    transform:translateY(-50%);
+    width:190px; height:190px;
+    z-index:600;
+    pointer-events:none;
+  }
+  .dial-ring{
+    position:absolute; inset:0;
+    border:1px solid rgba(42,35,29,0.25);
+    border-radius:50%;
+    background: rgba(244,235,214,0.55);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 8px 30px rgba(42,35,29,0.18);
+    transition: background 0.4s ease;
+  }
+  .dial-center{
+    position:absolute; top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    width:54px; height:54px;
+    border-radius:50%;
+    background:var(--charcoal);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: inset 0 0 0 4px var(--brass);
+    pointer-events:none;
+  }
+  .dial-needle{
+    position:absolute; top:50%; left:50%;
+    width:2px; height:48%;
+    background:var(--maroon);
+    transform-origin: top center;
+    transform: translateX(-50%) rotate(-70deg);
+    transition: transform 0.6s cubic-bezier(.5,1.5,.5,1);
+    pointer-events:none;
+  }
+  .dial-needle::after{
+    content:'';
+    position:absolute; top:-3px; left:-3px;
+    width:8px; height:8px;
+    border-radius:50%;
+    background:var(--maroon);
+  }
+  .dial-center .dot{
+    width:10px; height:10px; border-radius:50%;
+    background:var(--mustard);
+  }
+  .dial-stop{
+    position:absolute; top:50%; left:50%;
+    width:36px; height:36px;
+    margin:-18px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--cream);
+    border:1px solid rgba(42,35,29,0.3);
+    font-family:'Space Mono', monospace;
+    font-size:0.62rem;
+    font-weight:700;
+    color:var(--ink);
+    text-decoration:none;
+    cursor:pointer;
+    pointer-events:auto;
+    transition: all 0.35s ease;
+  }
+  .dial-stop.active{
+    background:var(--maroon);
+    color:var(--cream);
+    border-color:var(--maroon);
+    transform: scale(1.12) translateX(-50%) translateY(-50%) !important;
+  }
+  .dial-stop:hover{ background:var(--mustard); border-color:var(--mustard); }
+  .dial-label{
+    position:absolute; bottom:-26px; left:50%;
+    transform:translateX(-50%);
+    font-family:'Space Mono', monospace;
+    font-size:0.6rem;
+    letter-spacing:0.2em;
+    color:var(--ink);
+    opacity:0.55;
+    white-space:nowrap;
+  }
+
+  @media (max-width: 980px){
+    .dial-nav{ display:none; }
+    .mobile-nav{ display:flex; }
+  }
+  @media (min-width: 981px){
+    .mobile-nav{ display:none; }
+  }
+
+  /* mobile bottom nav */
+  .mobile-nav{
+    position:fixed; bottom:0; left:0; right:0;
+    z-index:600;
+    background:var(--charcoal);
+    display:flex;
+    justify-content:space-around;
+    padding:10px 4px calc(10px + env(safe-area-inset-bottom));
+    box-shadow: 0 -6px 20px rgba(0,0,0,0.25);
+  }
+  .mobile-nav a{
+    font-family:'Space Mono', monospace;
+    font-size:0.62rem;
+    letter-spacing:0.08em;
+    color:var(--cream);
+    text-decoration:none;
+    opacity:0.55;
+    text-align:center;
+    flex:1;
+    transition:opacity 0.3s;
+  }
+  .mobile-nav a.active{ opacity:1; color:var(--mustard); }
+  .mobile-nav a .f{ display:block; font-size:0.85rem; margin-bottom:2px; }
+
+  /* ===================== ABOUT / SPEC SHEET ===================== */
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap:60px;
+    align-items:start;
+  }
+  .about-grid p{ margin-bottom:1.1em; max-width:560px; }
+  .about-grid p:first-of-type{
+    font-size:1.2rem;
+    font-family:'Fraunces', serif;
+    font-weight:400;
+  }
+
+  .specsheet{
+    background:var(--paper);
+    border:1px solid var(--paper-edge);
+    border-radius:4px;
+    padding:28px 30px;
+    box-shadow: 0 14px 40px rgba(42,35,29,0.10);
+    position:relative;
+  }
+  .specsheet::before{
+    content:'SPEC SHEET';
+    position:absolute; top:-12px; left:24px;
+    background:var(--mustard);
+    color:var(--charcoal);
+    font-family:'Space Mono', monospace;
+    font-size:0.65rem;
+    letter-spacing:0.2em;
+    padding:4px 10px;
+    border-radius:2px;
+    font-weight:700;
+  }
+  .spec-row{
+    display:flex;
+    justify-content:space-between;
+    gap:18px;
+    padding:13px 0;
+    border-bottom:1px dashed var(--paper-edge);
+    font-size:0.92rem;
+  }
+  .spec-row:last-child{border-bottom:none;}
+  .spec-row .k{
+    font-family:'Space Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.14em;
+    color:var(--maroon);
+    flex-shrink:0;
+    padding-top:2px;
+  }
+  .spec-row .v{ text-align:right; }
+
+  @media (max-width:860px){
+    .about-grid{ grid-template-columns:1fr; gap:40px; }
+  }
+
+  /* ===================== PHOTOGRAPHY — CONTACT SHEET ===================== */
+  .contact-sheet{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:18px;
+  }
+  .frame{
+    position:relative;
+    aspect-ratio: 3/4;
+    border-radius:2px;
+    overflow:hidden;
+    cursor:pointer;
+    isolation:isolate;
+  }
+  .frame .photo{
+    position:absolute; inset:0;
+    filter: sepia(0.85) contrast(1.05) brightness(0.92);
+    transition: filter 0.7s ease, transform 1.1s ease;
+    transform:scale(1.02);
+  }
+  .frame:hover .photo{
+    filter: sepia(0) contrast(1.08) saturate(1.15) brightness(1);
+    transform:scale(1.08);
+  }
+  .frame::after{
+    content:'';
+    position:absolute; inset:0;
+    border:1px solid rgba(244,235,214,0.18);
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06);
+    pointer-events:none;
+    z-index:2;
+  }
+  .frame-caption{
+    position:absolute; left:0; right:0; bottom:0;
+    padding:14px;
+    background: linear-gradient(to top, rgba(20,15,10,0.78), transparent);
+    color:var(--cream);
+    z-index:3;
+    transform: translateY(8px);
+    opacity:0.92;
+    transition: transform 0.4s ease;
+  }
+  .frame:hover .frame-caption{ transform:translateY(0); }
+  .frame-caption .title{
+    font-family:'Fraunces', serif;
+    font-size:1rem;
+    font-weight:600;
+  }
+  .frame-caption .meta{
+    font-family:'Space Mono', monospace;
+    font-size:0.62rem;
+    letter-spacing:0.12em;
+    opacity:0.75;
+    margin-top:3px;
+  }
+  .frame-index{
+    position:absolute; top=10px; left=10px;
+    font-family:'Space Mono', monospace;
+    font-size:0.65rem;
+    color:var(--cream);
+    background:rgba(0,0,0,0.35);
+    padding:3px 7px;
+    border-radius:2px;
+    z-index:3;
+    letter-spacing:0.1em;
+  }
+
+  /* generated "photo" gradients */
+  .photo.p1{ background-image:url('./photography/lakeside.jpeg'); background-size:cover; background-position:center; }
+  .photo.p2{ background-image:url('./photography/cusco_peru.jpeg'); background-size:cover; background-position:center; }
+  .photo.p3{ background-image:url('./photography/central_park.jpeg'); background-size:cover; background-position:center; }
+  .photo.p4{ background-image:url('./photography/mexico_city.jpeg'); background-size:cover; background-position:center; }
+  .photo.p5{ background-image:url('./photography/rajasthan.jpeg'); background-size:cover; background-position:center; }
+  .photo.p6{ background-image:url('./photography/symmetry.jpeg'); background-size:cover; background-position:center; }
+
+  @media (max-width:860px){
+    .contact-sheet{ grid-template-columns:repeat(2,1fr); }
+  }
+  @media (max-width:520px){
+    .contact-sheet{ grid-template-columns:1fr; gap:14px; }
+  }
+
+  /* ===================== ART & FASHION ===================== */
+  .swatch-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    margin-bottom:60px;
+  }
+  .swatch{
+    flex:1 1 140px;
+    padding:60px 16px 16px;
+    border-radius:3px;
+    position:relative;
+    color:var(--cream);
+    box-shadow: 0 10px 26px rgba(42,35,29,0.12);
+  }
+  .swatch .name{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.05rem;
+  }
+  .swatch .code{
+    font-family:'Space Mono', monospace;
+    font-size:0.65rem;
+    letter-spacing:0.12em;
+    opacity:0.8;
+    margin-top:3px;
+  }
+  .swatch.marigold{ background:var(--mustard); color:var(--charcoal); }
+  .swatch.oxblood{ background:var(--maroon); }
+  .swatch.peacock{ background:var(--teal); }
+  .swatch.brass{ background:var(--brass); color:var(--charcoal); }
+  .swatch.ivory{ background:var(--paper); color:var(--charcoal); }
+  .swatch.indigo{ background:var(--charcoal); }
+
+  .looks-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:30px;
+  }
+  .polaroid{
+    background:var(--cream);
+    padding:14px 14px 22px;
+    border-radius:2px;
+    box-shadow: 0 16px 34px rgba(42,35,29,0.16);
+    transform: rotate(var(--r,0deg));
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .polaroid:nth-child(1){ --r:-2.5deg; }
+  .polaroid:nth-child(2){ --r:1.5deg; }
+  .polaroid:nth-child(3){ --r:-1deg; }
+  .polaroid:hover{ transform:rotate(0deg) translateY(-6px); box-shadow:0 22px 44px rgba(42,35,29,0.22); }
+  .polaroid .pic{
+    aspect-ratio:1/1.05;
+    border-radius:1px;
+    margin-bottom:14px;
+    display:flex; align-items:flex-end;
+    padding:14px;
+    color:var(--cream);
+    font-family:'Space Mono', monospace;
+    font-size:0.62rem;
+    letter-spacing:0.14em;
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    position:relative;
+    text-indent:-9999px;
+    overflow:hidden;
+  }
+  .pic.look1{ background-image:url('./swathi_photos/office.jpeg'); }
+  .pic.look2{ background-image:url('./swathi_photos/gallery.jpeg'); }
+  .pic.look3{ background-image:url('./swathi_photos/wedding.jpeg'); }
+  
+  
+  @media (max-width:860px){
+    .looks-grid{ grid-template-columns:1fr; }
+  }
+
+  /* ===================== CLASSIC ROCK — TURNTABLE ===================== */
+  .turntable-wrap{
+    display:grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap:60px;
+    align-items:center;
+  }
+  .turntable{
+    position:relative;
+    aspect-ratio:1/1;
+    max-width:420px;
+    background: linear-gradient(160deg, #3a2e24, var(--charcoal));
+    border-radius:10px;
+    box-shadow: 0 24px 50px rgba(0,0,0,0.35);
+    padding:8%;
+  }
+  .platter{
+    position:relative;
+    width:100%; height:100%;
+    border-radius:50%;
+    background: repeating-radial-gradient(circle, #1a1410 0 3px, #2a221b 3px 6px);
+    box-shadow: 0 0 0 6px #14100c, inset 0 0 30px rgba(0,0,0,0.6);
+    animation: spinrecord 6s linear infinite;
+    animation-play-state: paused;
+  }
+  .platter.playing{ animation-play-state: running; }
+  .label{
+    position:absolute; top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    width:38%; height:38%;
+    border-radius:50%;
+    background: var(--mustard);
+    display:flex; align-items:center; justify-content:center;
+    text-align:center;
+    color:var(--charcoal);
+    font-family:'Space Mono', monospace;
+    font-size:0.6rem;
+    letter-spacing:0.1em;
+    padding:8px;
+    box-shadow: 0 0 0 2px var(--charcoal);
+  }
+  .label::after{
+    content:'';
+    position:absolute;
+    width:10px; height:10px;
+    border-radius:50%;
+    background:var(--charcoal);
+  }
+  @keyframes spinrecord{ to{ transform:rotate(360deg); } }
+
+  .tonearm{
+    position:absolute;
+    top:-6%; right:2%;
+    width:46%;
+    height:46%;
+    transform-origin: 90% 10%;
+    transform: rotate(-26deg);
+    transition: transform 0.8s cubic-bezier(.4,0,.2,1);
+    z-index:4;
+    pointer-events:none;
+  }
+  .turntable.playing .tonearm{ transform: rotate(0deg); }
+  .tonearm svg{ width:100%; height:100%; }
+
+  .tracklist{}
+  .tracklist .now-playing{
+    font-family:'Space Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.16em;
+    color:var(--maroon);
+    margin-bottom:18px;
+    min-height:1.4em;
+  }
+  .track{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:16px;
+    padding:16px 0;
+    border-bottom:1px solid var(--paper-edge);
+    cursor:pointer;
+    text-decoration:none;
+    color:var(--ink);
+    transition: padding-left 0.3s ease, color 0.3s ease;
+  }
+  .track:hover, .track.active{
+    padding-left:14px;
+    color:var(--maroon);
+  }
+  .track .t-main{ font-family:'Fraunces', serif; font-weight:600; font-size:1.05rem; }
+  .track .t-sub{ font-family:'Space Mono', monospace; font-size:0.7rem; opacity:0.6; letter-spacing:0.08em; }
+  .track .t-num{ font-family:'Space Mono', monospace; font-size:0.75rem; opacity:0.5; }
+
+  @media (max-width:860px){
+    .turntable-wrap{ grid-template-columns:1fr; gap:40px; }
+    .turntable{ margin:0 auto; }
+  }
+
+  /* ===================== CONNECT — POSTCARD ===================== */
+  .postcard{
+    background:var(--paper);
+    border:1px solid var(--paper-edge);
+    border-radius:4px;
+    box-shadow: 0 20px 50px rgba(42,35,29,0.15);
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    overflow:hidden;
+    min-height:340px;
+  }
+  .postcard-left{
+    padding:46px;
+    border-right:1px dashed var(--paper-edge);
+    display:flex; flex-direction:column; justify-content:space-between;
+  }
+  .postcard-left h3{ font-size:2rem; margin-bottom:14px; }
+  .postcard-msg{ font-size:1rem; opacity:0.85; max-width:380px; }
+  .postcard-sign{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:1.6rem;
+    margin-top:30px;
+    color:var(--maroon);
+  }
+  .postcard-right{
+    padding:46px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    background:
+      repeating-linear-gradient(transparent 0 38px, rgba(42,35,29,0.06) 38px 39px);
+  }
+  .stamp{
+    align-self:flex-end;
+    width:90px; height:108px;
+    border:2px dashed var(--brass);
+    border-radius:3px;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--teal);
+    color:var(--cream);
+    font-family:'Space Mono', monospace;
+    font-size:0.6rem;
+    text-align:center;
+    letter-spacing:0.1em;
+    padding:8px;
+  }
+  .links-list{ display:flex; flex-direction:column; gap:14px; }
+  .links-list a{
+    text-decoration:none;
+    font-family:'Space Mono', monospace;
+    font-size:0.85rem;
+    letter-spacing:0.1em;
+    display:flex; justify-content:space-between; align-items:center;
+    padding-bottom:10px;
+    border-bottom:1px solid var(--paper-edge);
+    transition: color 0.3s ease, padding-left 0.3s ease;
+  }
+  .links-list a:hover{ color:var(--maroon); padding-left:8px; }
+  .links-list a .arrow{ transition: transform 0.3s ease; }
+  .links-list a:hover .arrow{ transform:translateX(4px); }
+
+  @media (max-width:760px){
+    .postcard{ grid-template-columns:1fr; }
+    .postcard-left{ border-right:none; border-bottom:1px dashed var(--paper-edge); }
+  }
+
+  /* ===================== FOOTER ===================== */
+  footer{
+    padding: 50px clamp(24px,7vw,100px) 90px;
+    text-align:center;
+  }
+  .leader{
+    height:18px;
+    background-image: repeating-linear-gradient(90deg, var(--charcoal) 0 10px, transparent 10px 30px);
+    opacity:0.18;
+    margin-bottom:24px;
+  }
+  footer p{
+    font-family:'Space Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    opacity:0.5;
+  }
+
+  @media (max-width:980px){
+    body{ padding-bottom:64px; }
+  }
+
+  /* ===================== SCROLL REVEAL ===================== */
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+  }
+
+  /* focus visibility */
+  a:focus-visible, .dial-stop:focus-visible, .track:focus-visible{
+    outline:2px solid var(--mustard);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<!-- film grain -->
+<div class="grain" aria-hidden="true">
+  <svg xmlns="http://www.w3.org/2000/svg">
+    <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/></filter>
+    <rect width="100%" height="100%" filter="url(#noise)"/>
+  </svg>
+</div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- top strip -->
+<div class="top-strip">
+  <span>SWATHI NAYAK</span>
+  <span>NEW YORK CITY — 40.7128° N, 74.0060° W</span>
+</div>
+
+<!-- aperture dial nav -->
+<nav class="dial-nav" aria-label="Section navigation">
+  <div class="dial-ring"></div>
+  <div class="dial-needle"></div>
+  <div class="dial-center"><span class="dot"></span></div>
+  <!-- positions computed for a 140deg arc, radius ~80px from center (190px box) -->
+  <a href="#about" class="dial-stop" data-angle="-70" data-target="about" style="transform: translate(11px, -68px);">f/1.4<span class="dial-label">About</span></a>
+  <a href="#photography" class="dial-stop" data-angle="-30" data-target="photography" style="transform: translate(72px, -29px);">f/2.8<span class="dial-label">Photo</span></a>
+  <a href="#art" class="dial-stop" data-angle="10" data-target="art" style="transform: translate(88px, 17px);">f/5.6<span class="dial-label">Style</span></a>
+  <a href="#music" class="dial-stop" data-angle="50" data-target="music" style="transform: translate(54px, 65px);">f/8<span class="dial-label">Music</span></a>
+  <a href="#connect" class="dial-stop" data-angle="90" data-target="connect" style="transform: translate(0px, 85px);">f/16<span class="dial-label">Connect</span></a>
+</nav>
+
+<!-- mobile bottom nav -->
+<nav class="mobile-nav" aria-label="Section navigation">
+  <a href="#about" data-target="about"><span class="f">f/1.4</span>About</a>
+  <a href="#photography" data-target="photography"><span class="f">f/2.8</span>Photo</a>
+  <a href="#art" data-target="art"><span class="f">f/5.6</span>Style</a>
+  <a href="#music" data-target="music"><span class="f">f/8</span>Music</a>
+  <a href="#connect" data-target="connect"><span class="f">f/16</span>Connect</a>
+</nav>
+
+<!-- ===================== COVER ===================== -->
+<header class="cover">
+  <div class="lightleak" aria-hidden="true"></div>
+  <p class="eyebrow">Personal Archive — Roll 001, New York</p>
+  <h1>
+    <span class="first">Swathi</span>
+    <span class="last">Nayak</span>
+  </h1>
+  <p class="tagline mono">Engineering Manager <span class="sep">/</span> Photographer <span class="sep">/</span> Record Collector</p>
+  <div class="scroll-cue"><span class="reel"></span> Wind to begin</div>
+  <div class="sprockets" aria-hidden="true"></div>
+</header>
+
+<!-- ===================== ABOUT ===================== -->
+<section id="about">
+  <div class="section-tag reveal">
+    <div>
+      <div class="sub">About</div>
+    </div>
+  </div>
+  <h2 class="section-title reveal">The whole <em>frame</em>, in focus.</h2>
+
+  <div class="about-grid">
+    <div class="reveal">
+      <p>By day, I am an Engineering Manager, building the mission-critical systems that the financial world runs on — where 'ship fast' and 'ship right' both have to be true at once, and a roadmap needs to stay as sharp as a 50mm lens at f/1.4. By night, and most weekends, I'm somewhere in New York with a camera around my neck, a record on the turntable, or both.</p>
+      <p>I grew up around colour — the kind that spills out of Indian markets, wedding silks, and a roll of film left a little too long in a hot drawer. That palette followed me here, into a city that runs on neon and concrete. Most of what I make, shoot, and wear is an attempt to find where the two collide.</p>
+      <p>I run teams the same way I shoot wide open: fast glass, fast decisions, and zero patience for anything that stays out of focus. Move quickly, ship the sharp frame, and don't waste the roll.</p>
+    </div>
+
+    <div class="specsheet reveal">
+      <div class="spec-row"><span class="k">Format</span><span class="v">Engineering Manager — platform &amp; product teams</span></div>
+      <div class="spec-row"><span class="k">Based</span><span class="v">New York, NY</span></div>
+      <div class="spec-row"><span class="k">Shoots</span><span class="v">35mm film, mirrorless digital, the occasional iPhone at golden hour</span></div>
+      <div class="spec-row"><span class="k">Collection</span><span class="v">Classic rock vinyl — Side A always wins</span></div>
+      <div class="spec-row"><span class="k">Closet</span><span class="v">Vintage finds, elevated basics, one too many band tees</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PHOTOGRAPHY ===================== -->
+<section id="photography">
+  <div class="section-tag reveal">
+    <div>
+      <div class="sub">Photography</div>
+    </div>
+  </div>
+  <h2 class="section-title reveal">A few frames worth <em>printing</em>.</h2>
+  <p class="lede reveal">Selections from recent rolls — New York streets, quiet corners, and the light that only shows up for about eleven minutes a day. Hover to develop.</p>
+
+  <div class="contact-sheet">
+    <div class="frame reveal">
+      <div class="photo p1"></div>
+      <div class="frame-index">01</div>
+      <div class="frame-caption">
+        <div class="title">Lakeside, Costa Rica</div>
+        <div class="meta">Mood: I watched the sun fold into the lake — quiet and sticky with heat.</div>
+      </div>
+    </div>
+    <div class="frame reveal">
+      <div class="photo p2"></div>
+      <div class="frame-index">02</div>
+      <div class="frame-caption">
+        <div class="title">Cusco, Peru</div>
+        <div class="meta">Mood: wandering slow with no plan — noticing strangers' shoes and laughter.</div>
+      </div>
+    </div>
+    <div class="frame reveal">
+      <div class="photo p3"></div>
+      <div class="frame-index">03</div>
+      <div class="frame-caption">
+        <div class="title">Central Park, New York</div>
+        <div class="meta">Mood: I lingered as the park turned gold — held the moment, breathed it in.</div>
+      </div>
+    </div>
+    <div class="frame reveal">
+      <div class="photo p4"></div>
+      <div class="frame-index">04</div>
+      <div class="frame-caption">
+        <div class="title">Mexico city, Mexico</div>
+        <div class="meta">Mood: shoulder-to-shoulder in the crowd — the city's pulse under my sneakers.</div>
+      </div>
+    </div>
+    <div class="frame reveal">
+      <div class="photo p5"></div>
+      <div class="frame-index">05</div>
+      <div class="frame-caption">
+        <div class="title">Rajasthan, India</div>
+        <div class="meta">Mood: everyday hustle softened — the city's rush slowed into a quiet, perfect moment.</div>
+      </div>
+    </div>
+    <div class="frame reveal">
+      <div class="photo p6"></div>
+      <div class="frame-index">06</div>
+      <div class="frame-caption">
+        <div class="title">California, USA</div>
+        <div class="meta">Mood: slow and easy — a California evening I wanted to keep.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ART & FASHION ===================== -->
+<section id="art">
+  <div class="section-tag reveal">
+    <div>
+      <div class="sub">Art &amp; Style</div>
+    </div>
+  </div>
+  <h2 class="section-title reveal">A palette borrowed from <em>everywhere</em>.</h2>
+  <p class="lede reveal">My colour sense comes from three places at once: my grandmother's silk saree drawer and the inside of a Kodak box.</p>
+
+  <div class="looks-grid">
+    <div class="polaroid reveal">
+      <div class="pic look1">LOOK 01</div>
+      <div class="cap-title">Monday Standup</div>
+      <div class="cap-desc">Tailored shirt, lightweight coat, strappy shoes for standing all day. Mood: "Let's ship it."</div>
+    </div>
+    <div class="polaroid reveal">
+      <div class="pic look2">LOOK 02</div>
+      <div class="cap-title">Gallery Opening</div>
+      <div class="cap-desc">Vintage silk slip, my grandmother's scarf tied just right. Gallery in Bushwick, obviously.</div>
+    </div>
+    <div class="polaroid reveal">
+      <div class="pic look3">LOOK 03</div>
+      <div class="cap-title">Haldi Ceremony</div>
+      <div class="cap-desc">Soft mustard, brass, and cream — turmeric and tradition. A moment to be fully present.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CLASSIC ROCK ===================== -->
+<section id="music">
+  <div class="section-tag reveal">
+    <div>
+      <div class="sub">Classic Rock</div>
+    </div>
+  </div>
+  <h2 class="section-title reveal">Side A, <em>always</em>.</h2>
+  <p class="lede reveal">The collection lives on a shelf that's slightly too small for it. Press play on a record — or just believe me that it sounds better on vinyl.</p>
+
+  <div class="turntable-wrap">
+    <div class="turntable reveal" id="turntable">
+      <div class="platter" id="platter">
+        <div class="label" id="recordLabel">SELECT<br>A TRACK</div>
+      </div>
+      <div class="tonearm" aria-hidden="true">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+          <line x1="92" y1="8" x2="18" y2="78" stroke="#C9A35E" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="92" cy="8" r="6" fill="#C9A35E"/>
+          <circle cx="18" cy="78" r="3" fill="#2A231D"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="now-playing mono" id="nowPlaying">Needle's up. Pick a record.</div>
+      <a class="track" href="https://music.youtube.com/playlist?list=OLAK5uy_lrCrcAdxFG4aMzMrebs7o9TU384xyF240" target="_blank" rel="noopener" data-album="The Dark Side of the Moon" data-artist="Pink Floyd, 1973">
+        <div><div class="t-main">The Dark Side of the Moon</div><div class="t-sub">Pink Floyd · 1973</div></div>
+        <div class="t-num">A1</div>
+      </a>
+      <a class="track" href="https://music.youtube.com/playlist?list=OLAK5uy_nQKdoZqyfOqKrkHKvBqOYBm4m1YpWyKY4" target="_blank" rel="noopener" data-album="Strange Days" data-artist="The Doors, 1967">
+        <div><div class="t-main">Strange Days</div><div class="t-sub">The Doors · 1967</div></div>
+        <div class="t-num">A2</div>
+      </a>
+      <a class="track" href="https://music.youtube.com/playlist?list=OLAK5uy_mgsHNF6pkWEewWlt08JVfcKtqgTTaz-6Y" target="_blank" rel="noopener" data-album="Live at Pompeii" data-artist="David Gilmour, 2017">
+        <div><div class="t-main">Live at Pompeii</div><div class="t-sub">David Gilmour · 2017</div></div>
+        <div class="t-num">A3</div>
+      </a>
+      <a class="track" href="https://music.youtube.com/playlist?list=OLAK5uy_lwKwguxJSAvoH4l1fruQIIJjp4Eeod37U" target="_blank" rel="noopener" data-album="Use Your Illusion II" data-artist="Guns N' Roses, 1991">
+        <div><div class="t-main">Use Your Illusion II</div><div class="t-sub">Guns N' Roses · 1991</div></div>
+        <div class="t-num">A4</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONNECT ===================== -->
+<section id="connect">
+  <div class="section-tag reveal">
+    <div>
+      <div class="sub">Get in Touch</div>
+    </div>
+  </div>
+  <h2 class="section-title reveal">Let's get this in <em>focus</em>.</h2>
+
+  <div class="postcard reveal">
+    <div class="postcard-left">
+      <div>
+        <h3>Dropping a line from New York</h3>
+        <p class="postcard-msg">Open to talking engineering leadership, swapping film recommendations, trading vinyl, or just figuring out where to eat near wherever you're shooting in the city.</p>
+      </div>
+      <p class="postcard-sign">— Swathi</p>
+    </div>
+    <div class="postcard-right">
+      <div class="stamp mono">NYC<br>1¢</div>
+      <div class="links-list">
+        <a href="mailto:hello@bangarinyc@gmail.com">Email <span class="arrow">→</span></a>
+        <a href="https://www.linkedin.com/in/swathi-nayak-2b7a65a5" target="_blank" rel="noopener">LinkedIn <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="leader" aria-hidden="true"></div>
+  <p>© 2026 Swathi Nayak — Shot, developed, and coded in New York City</p>
+</footer>
+
+<script>
+  // ---------- scroll reveal ----------
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el=>io.observe(el));
+
+  // ---------- aperture dial scrollspy ----------
+  const sections = ['about','photography','art','music','connect'];
+  const dialStops = document.querySelectorAll('.dial-stop');
+  const mobileLinks = document.querySelectorAll('.mobile-nav a');
+  const needle = document.querySelector('.dial-needle');
+
+  const sectionObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const id = entry.target.id;
+        dialStops.forEach(s=>s.classList.toggle('active', s.dataset.target === id));
+        mobileLinks.forEach(l=>l.classList.toggle('active', l.dataset.target === id));
+        const activeStop = document.querySelector('.dial-stop[data-target="'+id+'"]');
+        if(activeStop && needle){
+          needle.style.transform = 'translateX(-50%) rotate(' + activeStop.dataset.angle + 'deg)';
+        }
+      }
+    });
+  }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+
+  sections.forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) sectionObserver.observe(el);
+  });
+
+  // ---------- turntable ----------
+  const platter = document.getElementById('platter');
+  const turntable = document.getElementById('turntable');
+  const recordLabel = document.getElementById('recordLabel');
+  const nowPlaying = document.getElementById('nowPlaying');
+  const tracks = document.querySelectorAll('.track');
+
+  tracks.forEach(track=>{
+    track.addEventListener('click', ()=>{
+      tracks.forEach(t=>t.classList.remove('active'));
+      track.classList.add('active');
+      platter.classList.add('playing');
+      turntable.classList.add('playing');
+      const album = track.dataset.album;
+      const artist = track.dataset.artist;
+      recordLabel.innerHTML = album.toUpperCase();
+      nowPlaying.textContent = 'Now spinning — ' + album + ' / ' + artist;
+    });
+  });
+</script>
+
+</body>
+</html>
